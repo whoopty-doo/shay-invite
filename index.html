@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shay's 25th</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Georgia, serif;
+      color: white;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.75)),
+        url("shay.jpg") center/cover no-repeat;
+      animation: slowZoom 22s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, transparent 35%, rgba(0,0,0,.65) 100%);
+      z-index: 1;
+    }
+
+    .card {
+      position: relative;
+      z-index: 3;
+      width: 88%;
+      max-width: 420px;
+      padding: 32px 26px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 25px 80px rgba(0,0,0,.55);
+      animation: cardReveal 1.8s ease forwards;
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    h1 {
+      font-size: 44px;
+      margin: 0;
+      letter-spacing: 1px;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    h2 {
+      margin: 10px 0 22px;
+      font-size: 20px;
+      font-weight: normal;
+      opacity: .9;
+    }
+
+    p {
+      font-size: 17px;
+      margin: 11px 0;
+    }
+
+    button, a {
+      display: block;
+      margin: 15px auto 0;
+      padding: 14px 23px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,.95);
+      color: #111;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    button:hover, a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 28px rgba(255,255,255,.45);
+    }
+
+    .leaf {
+      position: fixed;
+      top: -12vh;
+      pointer-events: none;
+      z-index: 2;
+      animation-name: fall, sway, spin;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear, ease-in-out, linear;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,.45));
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    @keyframes cardReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 8px rgba(255,255,255,.35); }
+      to { text-shadow: 0 0 24px rgba(255,220,160,.75); }
+    }
+
+    @keyframes fall {
+      from { top: -12vh; opacity: 0; }
+      10% { opacity: 1; }
+      to { top: 112vh; opacity: .85; }
+    }
+
+    @keyframes sway {
+      0% { margin-left: -25px; }
+      50% { margin-left: 35px; }
+      100% { margin-left: -25px; }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .started .card {
+      box-shadow: 0 30px 100px rgba(255,180,80,.35);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Shay’s 25th</h1>
+    <h2>Birthday Celebration</h2>
+
+    <p>🍂 Fun. Creative. Interactive.</p>
+    <p>📅 9 May 2026</p>
+    <p>📍 Our House</p>
+
+    <button onclick="playMusic()">🎵 Begin the vibe</button>
+
+    <a href="https://wa.me/YOURNUMBER?text=I%27m%20coming%20to%20Shay%27s%2025th%20%F0%9F%8E%89">
+      RSVP on WhatsApp
+    </a>
+  </div>
+
+  <div id="music" style="display:none;">
+    <iframe width="0" height="0"
+      src="https://www.youtube.com/embed?listType=search&list=The+Blue+Stones+Falling+Leaves"
+      frameborder="0"
+      allow="autoplay">
+    </iframe>
+  </div>
+
+  <script>
+    function playMusic() {
+      document.body.classList.add("started");
+      document.getElementById("music").style.display = "block";
+    }
+
+    const leaves = ["🍂", "🍁"];
+
+    for (let i = 0; i < 34; i++) {
+      const leaf = document.createElement("div");
+      leaf.className = "leaf";
+      leaf.innerHTML = leaves[Math.floor(Math.random() * leaves.length)];
+
+      leaf.style.left = Math.random() * 100 + "vw";
+      leaf.style.fontSize = (15 + Math.random() * 28) + "px";
+      leaf.style.opacity = 0.45 + Math.random() * 0.55;
+
+      const fall = 8 + Math.random() * 13;
+      const sway = 3 + Math.random() * 5;
+      const spin = 4 + Math.random() * 8;
+
+      leaf.style.animationDuration = `${fall}s, ${sway}s, ${spin}s`;
+      leaf.style.animationDelay = `${Math.random() * 8}s`;
+
+      document.body.appendChild(leaf);
+    }
+  </script>
+
+</body>
+</html>
